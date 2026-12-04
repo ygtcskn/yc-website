@@ -196,8 +196,8 @@
   .card:hover { border-color: #2c3c4d; transform: translateY(-2px); }
   .card h3 { font-size: 19px; margin: 8px 0 10px; letter-spacing: -0.01em; }
   .card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; flex: 1; }
-  .metric { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; }
-  .metric b { font-family: var(--mono); font-size: 22px; color: var(--accent); font-weight: 500; }
+  .metric { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; }
+  .metric b { font-family: var(--mono); font-size: 22px; color: var(--accent); font-weight: 500; line-height: 1; flex-shrink: 0; white-space: nowrap; }
   .metric small { color: var(--muted); font-size: 13px; line-height: 1.4; }
 
   /* Experience */
@@ -233,14 +233,6 @@
   .skill h3 i { font-style: normal; font-family: var(--mono); color: var(--accent); font-size: 13px; }
   .skill .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .skill .chips span { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: var(--surface-2); color: var(--text); }
-  .learning {
-    margin-top: 18px; border: 1px dashed var(--accent); border-radius: var(--radius);
-    padding: 18px 22px; display: flex; gap: 16px; align-items: center; background: var(--accent-soft);
-  }
-  .learning .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; animation: pulse 2s infinite; }
-  .learning p { margin: 0; font-size: 15px; }
-  .learning p span { color: var(--muted); }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-glow);} 70% { box-shadow: 0 0 0 10px transparent;} 100% { box-shadow: 0 0 0 0 transparent;} }
   .langs { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
   .langs b { color: var(--text); font-weight: 500; }
 
@@ -270,7 +262,6 @@
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .learning .dot { animation: none; }
     html { scroll-behavior: auto; }
   }
 
@@ -339,7 +330,7 @@
   <div class="wrap">
     <a class="logo" href="#top">yigit<span>.</span>coskun</a>
     <ul>
-      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -392,6 +383,7 @@
         <p class="attn-hint mono" id="attnHint">↳ hover a word to see its attention weights</p>
         <ul class="tags">
           <li class="tag">Data Analysis</li>
+          <li class="tag">Data Visualisation</li>
           <li class="tag">Forecasting</li>
           <li class="tag">Deep Learning</li>
           <li class="tag">Causal Inference</li>
@@ -421,9 +413,9 @@
   </header>
 
   <!-- Work -->
-  <section id="work">
+  <section id="projects">
     <div class="wrap">
-      <div class="section-head reveal"><span class="num">01</span><h2>Selected work</h2><span class="line"></span></div>
+      <div class="section-head reveal"><span class="num">01</span><h2>Projects</h2><span class="line"></span></div>
 
       <article class="featured reveal">
         <div class="featured-media">
@@ -452,13 +444,14 @@
         <div class="featured-body">
           <span class="label">Master's thesis · Deep learning</span>
           <h3>Real-time inflation nowcasting for the G20</h3>
-          <div class="metric"><b>−9.2%</b><small>average RMSE vs. pooled AR(1) benchmark, across 15 economies</small></div>
+          <div class="metric"><b>−9.2%</b><small>lower nowcast error (RMSE) than the AR(1) benchmark across 15 G20 economies, achieved by the LSTM, the best of five models tested.</small></div>
           <p>A mixed-frequency LSTM that tracks inflation before official figures are released, using weekly Google Trends and market data. Written at the Chair of Statistics and Econometrics, FAU.</p>
           <ul class="checks">
-            <li>Automated scraping of 20 years of weekly Google Trends, 27,000+ series</li>
+            <li>Automated scraping of 20 years of weekly Google Trends, 27,000+ CSV files</li>
             <li>Seasonal adjustment, detrending and denoising of noisy high-frequency data</li>
             <li>U-MIDAS framework with LSTM, XGBoost, AR and random-walk models</li>
-            <li>Optuna tuning and an expanding-window backtest</li>
+            <li>Optuna tuning, an expanding-window backtest and Diebold–Mariano tests</li>
+            <li>SHAP and permutation importance analysis</li>
           </ul>
           <div class="stack"><span>Python</span><span>LSTM</span><span>Optuna</span><span>U-MIDAS</span><span>XGBoost</span></div>
           <div class="links"><a href="https://github.com/ygtcskn/realtime-inflation-tracker" target="_blank" rel="noopener">Code &amp; thesis ↗</a></div>
@@ -474,7 +467,7 @@
           <span class="label">Cloud · Forecasting</span>
           <h3>Unemployment nowcasting on AWS</h3>
           <div class="metric"><b>9</b><small>countries, 4 models compared on an untouched 24-month test period</small></div>
-          <p>Data stored in S3, full pipeline run on EC2. XGBoost and LightGBM tuned with Optuna against random-walk and AR(1) baselines, with the result reported honestly: the random walk was hard to beat.</p>
+          <p>A self-guided project to teach myself cloud workflows: data stored in S3, full pipeline run on EC2. XGBoost and LightGBM tuned with Optuna against random-walk and AR(1) baselines, with the result reported honestly: the random walk was hard to beat.</p>
           <div class="stack"><span>AWS S3 / EC2</span><span>boto3</span><span>LightGBM</span><span>XGBoost</span></div>
           <div class="links"><a href="https://github.com/ygtcskn/aws-unemployment-nowcasting" target="_blank" rel="noopener">Code ↗</a></div>
         </article>
@@ -494,7 +487,7 @@
           <div class="metric"><b>44k+</b><small>survey respondents in the linked data I prepared and analysed at IAB</small></div>
           <p>Co-authored an IAB publication on the labour market integration of Polish workers in Germany, contributing the empirical analysis, tables and visualisations.</p>
           <div class="stack"><span>Stata</span><span>R</span><span>Survey data</span></div>
-          <div class="links"><a href="#" title="Publication link: placeholder">Publication ↗</a></div>
+          <div class="links"><a href="https://doku.iab.de/arbeitsmarktdaten/Polnische_Arbeitskraefte.pdf" target="_blank" rel="noopener">Publication ↗</a></div>
         </article>
       </div>
     </div>
@@ -512,9 +505,11 @@
             <h3>Working Student, Data Analysis &amp; Empirical Research</h3>
             <div class="org">Institute for Employment Research (IAB) · Nuremberg</div>
             <ul>
-              <li>Prepared, validated and analysed linked survey and administrative data (44,000+ respondents) in R and Stata.</li>
-              <li>Automated extraction, cleaning and merging of large Destatis datasets, reducing manual work.</li>
-              <li>Supported causal analyses of mobility policies with PSM, difference-in-differences and regression kink designs.</li>
+              <li>Prepared, validated and analysed linked survey and administrative data in Stata and R, covering 44,000+ respondents.</li>
+              <li>Automated the extraction, cleaning and merging of large-scale Destatis datasets, reducing manual effort in internal research processes.</li>
+              <li>Produced tables and visualisations to communicate research findings.</li>
+              <li>Calculated survey response rates and analysed non-response patterns using survey data.</li>
+              <li>Supported causal analysis of refugee mobility policies using methods including PSM, difference-in-differences and regression kink designs.</li>
             </ul>
           </div>
         </div>
@@ -525,9 +520,10 @@
             <h3>Data Analytics Intern</h3>
             <div class="org">Ziraat Bank · Istanbul</div>
             <ul>
-              <li>Wrote SQL queries on customer and transaction data to analyse retail banking trends.</li>
-              <li>Reconciled outstanding and overdue amounts to assess problematic credit exposures.</li>
-              <li>Built Excel reports and summaries for branch management.</li>
+              <li>Analysed customer and portfolio data using SQL and Excel to identify trends in retail banking products and account activity.</li>
+              <li>Wrote SQL queries to extract, filter and aggregate customer and transaction-level data for exploratory analysis.</li>
+              <li>Prepared Excel-based reports and summaries for branch management, highlighting portfolio and customer activity trends.</li>
+              <li>Calculated and reconciled outstanding and overdue amounts across affected customer accounts, helping identify discrepancies and assess the size of problematic exposures.</li>
             </ul>
           </div>
         </div>
@@ -568,17 +564,13 @@
       <div class="section-head reveal"><span class="num">04</span><h2>Toolkit</h2><span class="line"></span></div>
       <div class="skills">
         <div class="skill reveal"><h3><i>01</i>Analysis &amp; BI</h3><div class="chips"><span>SQL</span><span>Excel</span><span>Power BI</span><span>Tableau</span><span>R</span><span>Stata</span></div></div>
-        <div class="skill reveal"><h3><i>02</i>Machine learning &amp; forecasting</h3><div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>TensorFlow / Keras</span><span>Optuna</span></div></div>
-        <div class="skill reveal"><h3><i>03</i>Statistics &amp; causal inference</h3><div class="chips"><span>Econometrics</span><span>Time series</span><span>PSM</span><span>Diff-in-Diff</span><span>Regression kink</span><span>SHAP</span></div></div>
-        <div class="skill reveal"><h3><i>04</i>Data &amp; cloud</h3><div class="chips"><span>ETL pipelines</span><span>REST APIs</span><span>AWS S3 / EC2</span><span>SQLite</span><span>Git</span></div></div>
-        <div class="skill reveal"><h3><i>05</i>LLM applications</h3><div class="chips"><span>Tool calling</span><span>OpenAI API</span><span>Claude API</span><span>Text-to-SQL</span></div></div>
-      </div>
-      <div class="learning reveal">
-        <span class="dot" aria-hidden="true"></span>
-        <p><b>Currently learning:</b> <span>Docker, CI/CD and model deployment, taking models from notebook to production.</span></p>
+        <div class="skill reveal"><h3><i>02</i>Machine learning &amp; forecasting</h3><div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>TensorFlow</span><span>Keras</span><span>PyTorch</span><span>JAX</span><span>LSTM</span><span>CNN</span><span>Transformers</span><span>Optuna</span></div></div>
+        <div class="skill reveal"><h3><i>03</i>Statistics &amp; causal inference</h3><div class="chips"><span>A/B testing</span><span>Econometrics</span><span>Time series</span><span>PSM</span><span>Diff-in-Diff</span><span>Regression kink</span><span>SHAP</span></div></div>
+        <div class="skill reveal"><h3><i>04</i>Data &amp; cloud</h3><div class="chips"><span>ETL pipelines</span><span>REST APIs</span><span>AWS S3 / EC2</span><span>GPU computing</span><span>SQLite</span><span>Git</span></div></div>
+        <div class="skill reveal"><h3><i>05</i>LLM applications</h3><div class="chips"><span>Tool calling</span><span>OpenAI API</span><span>Claude API</span><span>RAG</span><span>Text-to-SQL</span></div></div>
       </div>
       <div class="langs reveal">
-        <span><b>English</b> C2</span>·<span><b>German</b> B2</span>·<span><b>Turkish</b> native</span>
+        <span><b>English</b> C2</span>·<span><b>German</b> B2</span>·<span><b>Turkish</b> Native</span>
       </div>
     </div>
   </section>
