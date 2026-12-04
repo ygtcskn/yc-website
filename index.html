@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yigit Coskun · Statistics, Data, DL/ML</title>
+<meta name="description" content="Yigit Coskun, Nuremberg. Statistics, data analysis, deep learning and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --surface: #111821;
+    --surface-2: #16202b;
+    --border: #1f2b38;
+    --text: #e6edf3;
+    --muted: #8b98a8;
+    --faint: #5b6878;
+    /* CV indigo #3730A3 is too dark for text on a dark background,
+       so it fills buttons; a lighter tint of the same hue is used for text and lines. */
+    --accent: #8b87f0;
+    --accent-strong: #3730a3;
+    --on-accent: #ffffff;
+    --accent-soft: rgba(139, 135, 240, 0.10);
+    --accent-glow: rgba(139, 135, 240, 0.5);
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --radius: 14px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 15, 20, 0.8); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 500; text-decoration: none; font-size: 15px; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .15s; }
+  nav ul a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { position: relative; padding: 110px 0 80px; overflow: hidden; }
+  .hero-inner { position: relative; }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-chart { position: absolute; inset: auto 0 0 0; height: 260px; opacity: .55; pointer-events: none; }
+  .avatar {
+    display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+    margin: -46px 0 22px; border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent), 0 8px 30px rgba(0, 0, 0, .45);
+  }
+  @media (max-width: 560px) { .avatar { width: 80px; height: 80px; margin-top: -24px; } }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .04em; margin: 0 0 18px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 22px; letter-spacing: -0.03em; font-weight: 700; }
+  h1 .role { display: inline-block; margin-top: 12px; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: -0.01em; color: var(--muted); font-weight: 500; }
+  .lead { position: relative; font-size: clamp(16.5px, 1.6vw, 18px); line-height: 1.7; color: var(--muted); max-width: 580px; margin: 0 0 28px; }
+  .lead p { margin: 0 0 14px; }
+  .lead p:last-of-type { margin-bottom: 0; }
+  .lead strong, .lead em { color: var(--text); font-weight: 500; }
+  .lead em { font-style: italic; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; padding: 0; list-style: none; max-width: 600px; }
+  .tag {
+    font-family: var(--mono); font-size: 12.5px; color: var(--text);
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--muted); margin-bottom: 36px; max-width: 620px; }
+  .meta span::before { content: "▸ "; color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 10px; font-size: 14.5px; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--border); background: var(--surface);
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent-strong); color: var(--on-accent); border-color: var(--accent-strong); }
+  .btn.primary:hover { filter: brightness(1.15); border-color: var(--accent); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ---- DL 1: LSTM in the hero (variants: pair, stacked, gates) ---- */
+  .hero-lstm {
+    display: none; position: absolute; right: -10px; top: -30px; width: 48%; max-width: 520px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+  }
+  .hero-lstm[data-v="gates"] { -webkit-mask-image: none; mask-image: none; }
+  .hero-lstm[data-v="pair"] {
+    top: 111px; width: 44%;   /* top of the drawing lines up with "// hello, I'm" */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 6%);
+  }
+  .lstm .link { fill: none; stroke: #2f3d4d; stroke-width: 1.5; stroke-dasharray: 4 5; transition: stroke .35s; }
+  .lstm .link.on { stroke: var(--accent); }
+  .dl-lstm .hero-lstm { display: block; }
+  .dl-lstm .hero-chart { display: none; }
+  .lstm .cell rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: fill .35s, stroke .35s; }
+  .lstm .cell text { fill: var(--faint); font-family: var(--mono); font-size: 13px; transition: fill .35s; }
+  .lstm .cell.on rect { fill: var(--accent-soft); stroke: var(--accent); }
+  .lstm .cell.on text { fill: var(--accent); }
+  .lstm .wire { stroke: #2a3645; stroke-width: 1.5; }
+  .lstm .lbl { fill: var(--faint); font-family: var(--mono); font-size: 11px; }
+  .lstm .fx { opacity: 0; transition: opacity .45s; }
+  .lstm .fx.on { opacity: 1; }
+  .lstm .pulse { fill: var(--accent); transition: transform .45s ease-in-out, opacity .3s; filter: drop-shadow(0 0 6px var(--accent)); }
+  /* gates variant */
+  .lstm .g-line { fill: none; stroke: #2f3d4d; stroke-width: 1.6; transition: stroke .35s, stroke-width .35s; }
+  .lstm .g-line.lit { stroke: #56677c; }
+  .lstm .g-line.on { stroke: var(--accent); stroke-width: 2.3; }
+  .lstm .g-box rect, .lstm .g-box circle { fill: var(--surface); stroke: #2f3d4d; stroke-width: 1.5; transition: fill .35s, stroke .35s; }
+  .lstm .g-box.lit rect, .lstm .g-box.lit circle { stroke: #56677c; }
+  .lstm .g-box.on rect, .lstm .g-box.on circle { fill: var(--accent-soft); stroke: var(--accent); }
+  .lstm .g-box text { fill: var(--muted); font-family: var(--mono); font-size: 13px; transition: fill .35s; }
+  .lstm .g-box.on text { fill: var(--accent); }
+  .lstm .frame { fill: rgba(17, 24, 33, .55); stroke: var(--border); stroke-width: 1.5; }
+  .lstm .eq { fill: var(--accent); font-family: var(--mono); font-size: 13px; transition: opacity .3s; }
+  @media (max-width: 980px) {
+    .dl-lstm .hero-lstm { display: none; }
+    .dl-lstm .hero-chart { display: block; }
+  }
+
+  /* ---- DL 3: attention arcs on the headline ---- */
+  .attn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .tok { border-radius: 4px; transition: background .25s, color .25s, box-shadow .25s; }
+  .dl-attn .tok { cursor: crosshair; }
+  .tok.self { color: var(--text); box-shadow: 0 0 0 1px var(--accent); }
+  .attn-hint { display: none; font-size: 12px; color: var(--faint); margin: -18px 0 26px; }
+  .dl-attn .attn-hint { display: block; }
+  @media (hover: none) { .attn-hint { display: none !important; } }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px; }
+  .section-head .num { font-family: var(--mono); color: var(--accent); font-size: 14px; }
+  h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0; }
+  .section-head .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* Featured */
+  /* The GIF (960×813) sets the card's height: it is never cropped and has no empty bars.
+     The wide GIF column makes it about as tall as the text beside it. */
+  .featured {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 0; align-items: center;
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  }
+  .featured-media { align-self: stretch; display: flex; align-items: center; }
+  .featured-media img { width: 100%; height: auto; display: block; }
+  .featured-body { padding: 16px 28px; border-left: 1px solid var(--border); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .featured-body h3 { margin: 6px 0 8px; }
+  .featured-body p { font-size: 15px; line-height: 1.55; margin-bottom: 14px; }
+  .featured-body .checks { gap: 6px; margin-bottom: 16px; }
+  .featured-body .checks li { font-size: 14px; line-height: 1.45; }
+  .featured-body .stack { margin-bottom: 16px; }
+  /* Second featured card: text left, chart right. The chart is transparent with light ink,
+     so it sits straight on the card surface. */
+  .featured + .featured { margin-top: 18px; }
+  .featured.flip { grid-template-columns: 1fr 0.85fr; }
+  .featured.flip .featured-body { border-left: 0; }
+  .featured.flip .featured-media { border-left: 1px solid var(--border); justify-content: center; }
+  .featured.flip .featured-media img { max-width: 560px; }
+  .featured .metric { margin-bottom: 14px; }
+  .label { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+  .featured h3 { font-size: 26px; margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .featured p { color: var(--muted); margin: 0 0 18px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+  .checks li { font-size: 14.5px; padding-left: 22px; position: relative; }
+  .checks li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .stack span { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--surface-2); padding: 3px 9px; border-radius: 6px; }
+  .links { display: flex; gap: 18px; font-size: 14.5px; }
+  .links a { text-decoration: none; color: var(--accent); font-weight: 500; }
+  .links a:hover { text-decoration: underline; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: #2c3c4d; transform: translateY(-2px); }
+  .card h3 { font-size: 19px; margin: 8px 0 10px; letter-spacing: -0.01em; }
+  .card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; flex: 1; }
+  .metric { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; }
+  .metric b { font-family: var(--mono); font-size: 22px; color: var(--accent); font-weight: 500; }
+  .metric small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+  /* Experience */
+  .timeline { position: relative; display: grid; gap: 30px; }
+  .job { display: grid; grid-template-columns: 150px 56px 1fr; gap: 20px; align-items: start; }
+  .job .when { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 3px; }
+  .job h3 { margin: 0; font-size: 18px; }
+  .job .org { color: var(--accent); font-size: 15px; margin: 2px 0 10px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .job li { margin-bottom: 4px; }
+  .edu { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .edu > div { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--surface); display: flex; gap: 16px; align-items: flex-start; }
+  .edu b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .edu span { color: var(--muted); font-size: 13.5px; display: block; }
+  .edu .mono { color: var(--faint); font-size: 12px; margin-top: 8px; }
+
+  /* Skills */
+  .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cert { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--surface); display: flex; gap: 16px; align-items: flex-start; transition: border-color .2s; }
+  .cert:hover { border-color: #2c3c4d; }
+  .cert b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; margin: 2px 0 8px; }
+  .cert .mono { display: block; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  /* Logo tile on the left of certificate and education cards */
+  .mark { flex: none; width: 56px; height: 56px; border-radius: 12px; background: transparent; display: grid; place-items: center; }
+  .mark img { display: block; max-width: 42px; max-height: 38px; width: auto; height: auto; }
+  .mark img.seal { max-width: 48px; max-height: 48px; }
+  .edu .mark { display: grid; } /* beats ".edu span { display: block }" */
+  .mark img.g { width: 32px; height: 32px; }
+  .mark img.tall { height: 42px; width: auto; max-height: none; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .skill { border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; background: var(--surface); }
+  .skill h3 { font-size: 15px; margin: 0 0 14px; display: flex; gap: 10px; align-items: center; }
+  .skill h3 i { font-style: normal; font-family: var(--mono); color: var(--accent); font-size: 13px; }
+  .skill .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill .chips span { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: var(--surface-2); color: var(--text); }
+  .learning {
+    margin-top: 18px; border: 1px dashed var(--accent); border-radius: var(--radius);
+    padding: 18px 22px; display: flex; gap: 16px; align-items: center; background: var(--accent-soft);
+  }
+  .learning .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; animation: pulse 2s infinite; }
+  .learning p { margin: 0; font-size: 15px; }
+  .learning p span { color: var(--muted); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-glow);} 70% { box-shadow: 0 0 0 10px transparent;} 100% { box-shadow: 0 0 0 0 transparent;} }
+  .langs { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .langs b { color: var(--text); font-weight: 500; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 100px 0 70px; }
+  .contact h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 14px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 30px; }
+  .contact .actions { justify-content: center; }
+  footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--faint); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* ---- DL 2: scroll as training, Keras log ---- */
+  .train-keras {
+    display: none; position: fixed; left: 18px; bottom: 18px; z-index: 40;
+    background: rgba(15, 21, 29, .92); border: 1px solid #2a3645; border-radius: 12px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted); backdrop-filter: blur(6px);
+    padding: 10px 14px; line-height: 1.7; white-space: pre;
+  }
+  .train-keras b { color: var(--text); font-weight: 500; }
+  .train-keras .k-done, .train-keras .done { color: var(--accent); }
+  .train-keras .k-rest { color: #2a3645; }
+  .dl-train .train-keras { display: block; }
+  @media (max-width: 560px) { .train-keras { visibility: hidden; } }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .learning .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Responsive */
+  /* Narrower screens: GIF on top at full width, text below */
+  @media (max-width: 1100px) {
+    .featured, .featured.flip { grid-template-columns: 1fr; }
+    .featured-body { border-left: 0; border-top: 1px solid var(--border); }
+    .featured.flip .featured-body { border-top: 0; }
+    .featured.flip .featured-media { border-left: 0; border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid.three { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 56px 1fr; gap: 6px 16px; }
+    .job .when { grid-column: 1 / -1; }
+    .edu { grid-template-columns: 1fr; }
+    .certs { grid-template-columns: 1fr; }
+    nav ul { gap: 18px; }
+  }
+  @media (max-width: 560px) {
+    nav ul li:not(:last-child) { display: none; }
+    .hero { padding: 70px 0 60px; }
+    section { padding: 60px 0; }
+  }
+
+  /* ---------- Style panel (template only, removed in final) ---------- */
+  .picker {
+    position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    background: #0f151d; border: 1px solid #2a3645; border-radius: 14px;
+    padding: 14px 16px; width: 276px; font-family: var(--sans); font-size: 13px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); max-height: calc(100vh - 100px); overflow-y: auto;
+  }
+  .picker b { display: block; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; margin: 12px 0 8px; }
+  .picker b:first-of-type { margin-top: 0; }
+  .swatches { display: flex; gap: 8px; }
+  .swatches button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+  .swatches button[aria-pressed="true"] { border-color: #fff; }
+  .fontbtns { display: grid; gap: 6px; }
+  .fontbtns button, .seg button {
+    text-align: left; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; cursor: pointer; font-size: 13px; font-family: var(--sans);
+  }
+  .fontbtns button[aria-pressed="true"], .seg button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .fx-row { padding: 8px 0; border-top: 1px solid #1a2430; }
+  .fx-row:first-of-type { border-top: 0; padding-top: 0; }
+  .fx-row label { display: flex; align-items: center; gap: 9px; color: var(--text); cursor: pointer; margin-bottom: 7px; font-weight: 500; }
+  .fx-row input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+  .seg { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 24px; }
+  .seg button { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+  .fx-row.off .seg { opacity: .4; pointer-events: none; }
+  .picker .close { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--faint); cursor: pointer; font-size: 16px; }
+  .picker .min { position: absolute; top: 8px; right: 30px; background: none; border: 0; color: var(--faint); cursor: pointer; font-size: 14px; }
+  .picker.collapsed .body { display: none; }
+  .picker.collapsed { width: auto; padding: 10px 60px 10px 14px; }
+  .picker .title { display: none; font-size: 12px; color: var(--muted); }
+  .picker.collapsed .title { display: block; }
+</style>
+</head>
+<body class="dl-lstm dl-train dl-attn" data-lstm="pair">
+
+<!-- DL 2: Keras-style training log, driven by scroll position -->
+<div class="train-keras" id="keras" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">yigit<span>.</span>coskun</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- Hero -->
+  <header class="hero">
+    <!-- Static forecast sketch: used on small screens or when the LSTM is off -->
+    <svg class="hero-chart" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="band" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/>
+          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fade" x1="0" x2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".25" stop-color="#fff" stop-opacity="1"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="m"><rect width="1200" height="260" fill="url(#fade)"/></mask>
+      </defs>
+      <g mask="url(#m)">
+        <path d="M0 190 L60 182 L120 196 L180 170 L240 176 L300 150 L360 162 L420 140 L480 152 L540 128 L600 136 L660 118 L720 126 L780 104"
+              fill="none" stroke="#3a4b5e" stroke-width="2"/>
+        <path d="M780 104 L840 84 L900 74 L960 62 L1020 52 L1080 44 L1140 36 L1200 30 L1200 150 L1140 142 L1080 136 L1020 132 L960 128 L900 124 L840 116 L780 104 Z"
+              fill="url(#band)"/>
+        <path d="M780 104 L840 100 L900 98 L960 94 L1020 92 L1080 90 L1140 88 L1200 86"
+              fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <line x1="780" x2="780" y1="0" y2="260" stroke="#2a3645" stroke-dasharray="3 5"/>
+        <circle cx="780" cy="104" r="5" fill="var(--accent)"/>
+      </g>
+    </svg>
+
+    <div class="wrap hero-inner">
+      <!-- DL 1: LSTM, drawn by script -->
+      <svg class="hero-lstm lstm" id="lstm" viewBox="0 0 600 400" aria-hidden="true"></svg>
+
+      <div class="hero-text">
+        <img class="avatar" src="assets/photo.jpg" alt="Yigit Coskun" width="96" height="96">
+        <p class="eyebrow">// hello, I'm</p>
+        <h1>Yigit Coskun<br><span class="role">Statistics · Data · DL/ML</span></h1>
+        <div class="lead" id="lead">
+          <p>I've always leaned towards the <strong>statistical side of economics</strong>, first with a B.A. in Econometrics in Istanbul, then an M.Sc. in Economics at FAU, where I wrote my thesis at the Chair of Statistics and Econometrics. <strong>Deep learning</strong> is where that foundation meets my curiosity: I enjoy understanding <em>why</em> a model works, not just that it does.</p>
+          <p>I'm a constant learner and a big reader. Outside of data, I'm usually deep in a book about history or politics, or travelling somewhere new.</p>
+        </div>
+        <p class="attn-hint mono" id="attnHint">↳ hover a word to see its attention weights</p>
+        <ul class="tags">
+          <li class="tag">Data Analysis</li>
+          <li class="tag">Forecasting</li>
+          <li class="tag">Deep Learning</li>
+          <li class="tag">Causal Inference</li>
+          <li class="tag">LLM Applications</li>
+        </ul>
+        <div class="meta">
+          <span>Nuremberg, Germany</span>
+          <span>M.Sc. Economics, FAU</span>
+          <span>Open to data analyst, data scientist &amp; ML roles</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#" title="CV link: placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+            Download CV
+          </a>
+          <a class="btn" href="https://github.com/ygtcskn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/ygtcskn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="num">01</span><h2>Selected work</h2><span class="line"></span></div>
+
+      <article class="featured reveal">
+        <div class="featured-media">
+          <img src="assets/fantezi-dashboard.gif" width="960" height="813"
+               alt="Fantezi Analiz live match dashboard showing score, match flow, events and lineups">
+        </div>
+        <div class="featured-body">
+          <span class="label">Featured · live product</span>
+          <h3>Fantezi Analiz</h3>
+          <p>A Süper Lig analytics platform that helps fantasy football players pick their squad, from raw API data to models, dashboards and an AI assistant.</p>
+          <ul class="checks">
+            <li>Python ETL from the Sportmonks API, covering 500+ players</li>
+            <li>Poisson &amp; XGBoost match probabilities with fair odds</li>
+            <li>XI optimisation under budget, formation and club limits</li>
+            <li>LLM chatbot (tool calling) that queries a SQLite database</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>XGBoost</span><span>SQLite</span><span>OpenAI / Claude APIs</span><span>Cloudflare</span></div>
+          <div class="links">
+            <a href="https://fantezianaliz.com" target="_blank" rel="noopener">Live site ↗</a>
+            <a href="https://github.com/ygtcskn/fantasy-analysis-project" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="featured flip reveal">
+        <div class="featured-body">
+          <span class="label">Master's thesis · Deep learning</span>
+          <h3>Real-time inflation nowcasting for the G20</h3>
+          <div class="metric"><b>−9.2%</b><small>average RMSE vs. pooled AR(1) benchmark, across 15 economies</small></div>
+          <p>A mixed-frequency LSTM that tracks inflation before official figures are released, using weekly Google Trends and market data. Written at the Chair of Statistics and Econometrics, FAU.</p>
+          <ul class="checks">
+            <li>Automated scraping of 20 years of weekly Google Trends, 27,000+ series</li>
+            <li>Seasonal adjustment, detrending and denoising of noisy high-frequency data</li>
+            <li>U-MIDAS framework with LSTM, XGBoost, AR and random-walk models</li>
+            <li>Optuna tuning and an expanding-window backtest</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>LSTM</span><span>Optuna</span><span>U-MIDAS</span><span>XGBoost</span></div>
+          <div class="links"><a href="https://github.com/ygtcskn/realtime-inflation-tracker" target="_blank" rel="noopener">Code &amp; thesis ↗</a></div>
+        </div>
+        <div class="featured-media">
+          <img src="assets/inflation-nowcasts-dark.png" width="1623" height="2000" loading="lazy"
+               alt="Nowcasts against actual year-on-year inflation, 2020 to 2025, for the United States, Germany, France and South Korea">
+        </div>
+      </article>
+
+      <div class="grid three">
+        <article class="card reveal">
+          <span class="label">Cloud · Forecasting</span>
+          <h3>Unemployment nowcasting on AWS</h3>
+          <div class="metric"><b>9</b><small>countries, 4 models compared on an untouched 24-month test period</small></div>
+          <p>Data stored in S3, full pipeline run on EC2. XGBoost and LightGBM tuned with Optuna against random-walk and AR(1) baselines, with the result reported honestly: the random walk was hard to beat.</p>
+          <div class="stack"><span>AWS S3 / EC2</span><span>boto3</span><span>LightGBM</span><span>XGBoost</span></div>
+          <div class="links"><a href="https://github.com/ygtcskn/aws-unemployment-nowcasting" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="label">Explainable ML · R</span>
+          <h3>US inflation forecasting with SHAP</h3>
+          <div class="metric"><b>0.30</b><small>test RMSE for LASSO, the best of four models (2016–2025)</small></div>
+          <p>A reproducible R pipeline on 28 macro predictors from FRED, comparing LASSO, Random Forest, XGBoost and ARIMAX, with SHAP values to explain what drives the forecasts.</p>
+          <div class="stack"><span>R</span><span>LASSO</span><span>XGBoost</span><span>SHAP</span></div>
+          <div class="links"><a href="https://github.com/ygtcskn/US-infl-macro" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="label">Applied research · Publication</span>
+          <h3>Polish workers in Germany (IAB)</h3>
+          <div class="metric"><b>44k+</b><small>survey respondents in the linked data I prepared and analysed at IAB</small></div>
+          <p>Co-authored an IAB publication on the labour market integration of Polish workers in Germany, contributing the empirical analysis, tables and visualisations.</p>
+          <div class="stack"><span>Stata</span><span>R</span><span>Survey data</span></div>
+          <div class="links"><a href="#" title="Publication link: placeholder">Publication ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="num">02</span><h2>Experience</h2><span class="line"></span></div>
+      <div class="timeline">
+        <div class="job reveal">
+          <div class="when">Oct 2024 – Sep 2026</div>
+          <span class="mark"><img class="seal" src="assets/logos/iab-badge.png" alt="IAB"></span>
+          <div>
+            <h3>Working Student, Data Analysis &amp; Empirical Research</h3>
+            <div class="org">Institute for Employment Research (IAB) · Nuremberg</div>
+            <ul>
+              <li>Prepared, validated and analysed linked survey and administrative data (44,000+ respondents) in R and Stata.</li>
+              <li>Automated extraction, cleaning and merging of large Destatis datasets, reducing manual work.</li>
+              <li>Supported causal analyses of mobility policies with PSM, difference-in-differences and regression kink designs.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Jun 2021 – May 2022</div>
+          <span class="mark"><img class="tall" src="assets/logos/ziraat.svg" alt="Ziraat Bank"></span>
+          <div>
+            <h3>Data Analytics Intern</h3>
+            <div class="org">Ziraat Bank · Istanbul</div>
+            <ul>
+              <li>Wrote SQL queries on customer and transaction data to analyse retail banking trends.</li>
+              <li>Reconciled outstanding and overdue amounts to assess problematic credit exposures.</li>
+              <li>Built Excel reports and summaries for branch management.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu reveal">
+        <div><span class="mark"><img class="seal" src="assets/logos/fau-seal.png" alt="FAU"></span><div><b>M.Sc. Economics</b><span>FAU Erlangen-Nürnberg</span><span class="mono">2023 – 2026</span></div></div>
+        <div><span class="mark"><img class="seal" src="assets/logos/istanbul.svg" alt="Istanbul University"></span><div><b>B.A. Econometrics</b><span>Istanbul University</span><span class="mono">2017 – 2022</span></div></div>
+        <div><span class="mark"><img class="seal" src="assets/logos/lodz.png" alt="University of Łódź"></span><div><b>Erasmus+ Exchange</b><span>University of Łódź</span><span class="mono">2018 – 2019</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="num">03</span><h2>Certificates</h2><span class="line"></span></div>
+      <div class="certs">
+        <div class="cert reveal">
+          <span class="mark"><img src="assets/logos/ibm.svg" alt="IBM"></span>
+          <div><b>Databases and SQL for Data Science with Python</b><span class="mono">Sep 2026</span></div>
+        </div>
+        <div class="cert reveal">
+          <span class="mark"><img src="assets/logos/aws.svg" alt="Amazon Web Services"></span>
+          <div><b>AWS Cloud Practitioner Essentials</b><span class="mono">Aug 2026</span></div>
+        </div>
+        <div class="cert reveal">
+          <span class="mark"><img class="g" src="assets/logos/google-g.svg" alt="Google"></span>
+          <div><b>Google Data Analytics Professional Certificate</b><span class="mono">Aug 2022</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="num">04</span><h2>Toolkit</h2><span class="line"></span></div>
+      <div class="skills">
+        <div class="skill reveal"><h3><i>01</i>Analysis &amp; BI</h3><div class="chips"><span>SQL</span><span>Excel</span><span>Power BI</span><span>Tableau</span><span>R</span><span>Stata</span></div></div>
+        <div class="skill reveal"><h3><i>02</i>Machine learning &amp; forecasting</h3><div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>TensorFlow / Keras</span><span>Optuna</span></div></div>
+        <div class="skill reveal"><h3><i>03</i>Statistics &amp; causal inference</h3><div class="chips"><span>Econometrics</span><span>Time series</span><span>PSM</span><span>Diff-in-Diff</span><span>Regression kink</span><span>SHAP</span></div></div>
+        <div class="skill reveal"><h3><i>04</i>Data &amp; cloud</h3><div class="chips"><span>ETL pipelines</span><span>REST APIs</span><span>AWS S3 / EC2</span><span>SQLite</span><span>Git</span></div></div>
+        <div class="skill reveal"><h3><i>05</i>LLM applications</h3><div class="chips"><span>Tool calling</span><span>OpenAI API</span><span>Claude API</span><span>Text-to-SQL</span></div></div>
+      </div>
+      <div class="learning reveal">
+        <span class="dot" aria-hidden="true"></span>
+        <p><b>Currently learning:</b> <span>Docker, CI/CD and model deployment, taking models from notebook to production.</span></p>
+      </div>
+      <div class="langs reveal">
+        <span><b>English</b> C2</span>·<span><b>German</b> B2</span>·<span><b>Turkish</b> native</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <p class="eyebrow">// what's next</p>
+      <h2>Let's talk about data.</h2>
+      <p>I'm looking for my next role in data analysis, data science or machine learning, in Nuremberg, hybrid or remote.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:contact@yigitcoskun.com">contact@yigitcoskun.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ygtcskn" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#" title="CV link: placeholder">Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Yigit Coskun</span>
+    <span class="mono">Nuremberg, Germany</span>
+  </div>
+</footer>
+
+<!-- Style panel: template only -->
+<aside class="picker" id="picker" aria-label="Style preview">
+  <span class="title">Style panel</span>
+  <button class="min" aria-label="Collapse style panel" title="Collapse" onclick="this.parentElement.classList.toggle('collapsed')">–</button>
+  <button class="close" aria-label="Hide style panel" title="Hide" onclick="this.parentElement.remove()">×</button>
+  <div class="body">
+    <b>Accent</b>
+    <div class="swatches" id="swatches"></div>
+    <b>Fonts</b>
+    <div class="fontbtns" id="fonts"></div>
+    <b>Deep learning touches</b>
+    <div id="fxrows"></div>
+  </div>
+</aside>
+
+<script>
+const body = document.body;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; };
+const isOn = k => body.classList.contains('dl-' + k);
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+
+/* ---------- Scroll reveal ---------- */
+document.documentElement.classList.add('js');
+let pending = [...document.querySelectorAll('.reveal')];
+const reveal = () => {
+  const limit = innerHeight * 0.92;
+  pending = pending.filter(n => {
+    if (n.getBoundingClientRect().top < limit) { n.classList.add('in'); return false; }
+    return true;
+  });
+};
+addEventListener('scroll', reveal, { passive: true });
+addEventListener('resize', reveal);
+reveal();
+
+/* =====================================================================
+   DL 1: LSTM in the hero.
+   pair    = stacked network on top, its h6 cell opened into gates below
+   stacked = only the 2-layer stacked network
+   gates   = only the single cell with its gates
+   Each part returns { n: steps, set(step), delayAt(step) }.
+   ===================================================================== */
+const LSTM = (() => {
+  const svg = document.getElementById('lstm');
+  const arrowDefs = () => {
+    const defs = el('defs', {}, svg);
+    const mk = el('marker', { id: 'arr', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs);
+    el('path', { d: 'M0 0 L8 4 L0 8 Z', fill: '#2a3645' }, mk);
+  };
+  const series = (g, X, Y, vals, OBS, fx) => {
+    for (let i = 1; i < vals.length; i++) {
+      const s = el('g', { class: 'fx' }, g);
+      if (i >= OBS) {
+        const s0 = (i - OBS) * 13, s1 = (i - OBS + 1) * 13;
+        el('path', { d: `M${X(i-1)} ${Y(vals[i-1]) - s0} L${X(i)} ${Y(vals[i]) - s1} L${X(i)} ${Y(vals[i]) + s1} L${X(i-1)} ${Y(vals[i-1]) + s0} Z`,
+                     fill: 'var(--accent)', 'fill-opacity': .12 }, s);
+      }
+      const fc = i >= OBS;
+      el('line', { x1: X(i-1), y1: Y(vals[i-1]), x2: X(i), y2: Y(vals[i]),
+                   stroke: fc ? 'var(--accent)' : '#4a5b6e', 'stroke-width': 2.2, 'stroke-dasharray': fc ? '6 5' : '' }, s);
+      (fx[i] = fx[i] || []).push(s);
+    }
+  };
+  const cell = (g, x, y, label) => {
+    const c = el('g', { class: 'cell' }, g);
+    el('rect', { x: x - 24, y: y - 18, width: 48, height: 36, rx: 9 }, c);
+    txt(c, x, y + 4.5, label, { 'text-anchor': 'middle' });
+    return c;
+  };
+
+  /* Two stacked LSTM layers unrolled over time; layer 2 feeds the forecast line */
+  const drawStacked = (g, opts = {}) => {
+    const T = 6, OBS = 3, X = i => 80 + i * 88, L1 = 328, L2 = 238;
+    const vals = [0.30, 0.45, 0.38, 0.58, 0.68, 0.75], Y = v => 190 - v * 210;
+    for (let i = 0; i < T; i++) {
+      el('line', { x1: X(i), y1: 384, x2: X(i), y2: L1 + 19, class: 'wire', 'marker-end': 'url(#arr)' }, g);
+      el('circle', { cx: X(i), cy: 388, r: 3.5, fill: '#2a3645' }, g);
+      el('line', { x1: X(i), y1: L1 - 18, x2: X(i), y2: L2 + 19, class: 'wire', 'marker-end': 'url(#arr)' }, g);
+    }
+    for (let i = 0; i < T - 1; i++) {
+      el('line', { x1: X(i) + 24, y1: L1, x2: X(i + 1) - 25, y2: L1, class: 'wire', 'marker-end': 'url(#arr)' }, g);
+      el('line', { x1: X(i) + 24, y1: L2, x2: X(i + 1) - 25, y2: L2, class: 'wire', 'marker-end': 'url(#arr)' }, g);
+    }
+    const fx = [];
+    series(g, X, Y, vals, OBS, fx);
+    const c1 = [], c2 = [];
+    for (let i = 0; i < T; i++) {
+      const fc = i >= OBS;
+      const conn = el('line', { x1: X(i), y1: L2 - 18, x2: X(i), y2: Y(vals[i]) + 7, stroke: '#2a3645', 'stroke-dasharray': '2 4', class: 'fx' }, g);
+      const dot = el('circle', { cx: X(i), cy: Y(vals[i]), r: 5.5, fill: fc ? 'var(--accent)' : '#8b98a8', class: 'fx' }, g);
+      c1.push(cell(g, X(i), L1, 'h' + SUB[i + 1]));
+      c2.push(cell(g, X(i), L2, 'h' + SUB[i + 1]));
+      (fx[i] = fx[i] || []).push(conn, dot);
+    }
+    const lx = opts.labelsLeft ? X(0) - 32 : 556, la = opts.labelsLeft ? 'end' : 'start';
+    txt(g, lx, L1 + 4, 'L1', { class: 'lbl', 'text-anchor': la });
+    txt(g, lx, L2 + 4, 'L2', { class: 'lbl', 'text-anchor': la });
+    el('line', { x1: X(OBS - 1) + 44, y1: 20, x2: X(OBS - 1) + 44, y2: 205, stroke: '#2a3645', 'stroke-dasharray': '3 5' }, g);
+    txt(g, X(OBS - 1) + 34, 30, 'observed', { class: 'lbl', 'text-anchor': 'end' });
+    txt(g, X(OBS - 1) + 54, 30, 'nowcast ŷ →', { class: 'lbl', style: 'fill: var(--accent)' });
+    txt(g, 590, 398, '2-layer stacked LSTM', { class: 'lbl', 'text-anchor': 'end' });
+    const p1 = el('circle', { cx: 0, cy: L1, r: 4.5, class: 'pulse' }, g);
+    const p2 = el('circle', { cx: 0, cy: L2, r: 4.5, class: 'pulse' }, g);
+    return {
+      n: 2 * T,
+      cellRight: [X(T - 1) + 24, L2], // right edge of the last layer-2 cell (h6)
+      delayAt: () => 420,
+      set(s) {
+        const i = Math.floor(s / 2), layer = s % 2;
+        c1.forEach((c, k) => c.classList.toggle('on', s >= 0 && layer === 0 && k === i));
+        c2.forEach((c, k) => c.classList.toggle('on', s >= 0 && layer === 1 && k === i));
+        fx.forEach((arr, k) => arr && arr.forEach(n => n.classList.toggle('on', s >= 0 && 2 * k + 1 <= s)));
+        p1.style.opacity = s < 0 ? 0 : 1;
+        p1.style.transform = `translateX(${X(Math.max(i, 0))}px)`;
+        const j = layer === 1 ? i : i - 1;
+        p2.style.opacity = s < 0 || j < 0 ? 0 : 1;
+        p2.style.transform = `translateX(${X(Math.max(j, 0))}px)`;
+      },
+    };
+  };
+
+  /* One LSTM cell opened up: forget, input and output gates, step by step.
+     Drawn in a -80..600 x 0..400 coordinate space. */
+  const drawGates = (g, caption) => {
+    const items = [];   // [stage, node]
+    const line = (stage, d, end) => { const p = el('path', { d, class: 'g-line', ...(end ? { 'marker-end': 'url(#arr)' } : {}) }, g); items.push([stage, p]); return p; };
+    const box = (stage, x, y, label, w = 44) => {
+      const b = el('g', { class: 'g-box' }, g);
+      el('rect', { x: x - w / 2, y: y - 16, width: w, height: 32, rx: 8 }, b);
+      txt(b, x, y + 4.5, label, { 'text-anchor': 'middle' });
+      items.push([stage, b]); return b;
+    };
+    const op = (stage, x, y, label) => {
+      const b = el('g', { class: 'g-box' }, g);
+      el('circle', { cx: x, cy: y, r: 12 }, b);
+      txt(b, x, y + 4.5, label, { 'text-anchor': 'middle' });
+      items.push([stage, b]); return b;
+    };
+    el('rect', { x: 70, y: 92, width: 460, height: 238, rx: 18, class: 'frame' }, g);
+    // stage 0: inputs h(t-1) and x(t) feed all gates
+    line(0, 'M10 300 H420');
+    line(0, 'M120 384 V300');
+    [190, 260, 330, 420].forEach(x => line(0, `M${x} 300 V252`, true));
+    // stage 1: forget gate
+    line(1, 'M10 130 H178');
+    box(1, 190, 235, 'σ'); line(1, 'M190 219 V143', true); op(1, 190, 130, '×');
+    // stage 2: input gate + candidate
+    box(2, 260, 235, 'σ'); box(2, 330, 235, 'tanh', 50);
+    line(2, 'M260 219 V185 H287'); line(2, 'M330 219 V185 H313');
+    op(2, 300, 185, '×'); line(2, 'M300 173 V143', true); op(2, 300, 130, '+');
+    line(2, 'M202 130 H288');
+    // stage 3: new cell state
+    line(3, 'M312 130 H590', true);
+    // stage 4: output gate
+    line(4, 'M480 130 V171', true);
+    box(4, 480, 185, 'tanh', 50);
+    line(4, 'M480 201 V222', true);
+    box(4, 420, 235, 'σ'); line(4, 'M442 235 H467', true); op(4, 480, 235, '×');
+    line(4, 'M480 247 V300 H590', true);
+    txt(g, 6, 120, 'cₜ₋₁', { class: 'lbl' });
+    txt(g, 590, 120, 'cₜ', { class: 'lbl', 'text-anchor': 'end' });
+    txt(g, 6, 318, 'hₜ₋₁', { class: 'lbl' });
+    txt(g, 590, 318, 'hₜ', { class: 'lbl', 'text-anchor': 'end' });
+    txt(g, 132, 392, 'xₜ', { class: 'lbl' });
+    txt(g, 530, 84, caption, { class: 'lbl', 'text-anchor': 'end' });
+    const eqs = [
+      '[hₜ₋₁, xₜ] → gates',
+      'fₜ = σ(W_f·[hₜ₋₁, xₜ] + b_f)      forget',
+      'iₜ = σ(W_i·[…]),  c̃ₜ = tanh(W_c·[…])',
+      'cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ',
+      'oₜ = σ(W_o·[…]),  hₜ = oₜ ⊙ tanh(cₜ)',
+    ];
+    const eq = txt(g, 300, 368, '', { class: 'eq', 'text-anchor': 'middle' });
+    return {
+      n: 5,
+      delayAt: s => (s === 4 ? 2600 : 1500),
+      set(s) {
+        items.forEach(([st, node]) => {
+          node.classList.toggle('on', st === s);
+          node.classList.toggle('lit', s >= 0 && st < s);
+        });
+        eq.textContent = s >= 0 ? eqs[s] : '';
+      },
+    };
+  };
+
+  const builders = {
+    /* stacked network on top, the inside of its last layer-2 cell (h6) underneath */
+    pair() {
+      svg.setAttribute('viewBox', '0 10 600 760');
+      const st = drawStacked(el('g', {}, svg), { labelsLeft: true });
+      // fit the gate drawing (-80..600 wide) under the network
+      const gt = drawGates(el('g', { transform: 'translate(70.6 410) scale(0.882)' }, svg), 'inside h₆, layer 2');
+      // dashed link from h6 (layer 2) down to the gate diagram
+      const [cx, cy] = st.cellRight;
+      const link = el('path', { d: `M${cx} ${cy} H597 V560 H542`, class: 'link', 'marker-end': 'url(#arr)' }, svg);
+      const S = st.n, G = gt.n;
+      // steps: 0..S-1 forward pass · S..S+G-1 gates of h6, while h6 stays lit
+      return {
+        n: S + G,
+        delayAt(s) {
+          if (s < S - 1) return 420;
+          if (s === S - 1) return 900;
+          return gt.delayAt(s - S);
+        },
+        set(s) {
+          if (s < S) { st.set(s); gt.set(-1); }
+          else { st.set(S - 1); gt.set(s - S); }
+          link.classList.toggle('on', s >= S - 1);
+        },
+      };
+    },
+    stacked() {
+      svg.setAttribute('viewBox', '0 0 600 400');
+      const st = drawStacked(svg);
+      return { n: st.n, set: st.set, delayAt: s => (s === st.n - 1 ? 2600 : 420) };
+    },
+    gates() {
+      svg.setAttribute('viewBox', '-80 0 680 400');
+      return drawGates(svg, 'one LSTM cell');
+    },
+  };
+
+  let ctrl, step = -1, timer;
+  const build = v => {
+    svg.innerHTML = '';
+    svg.dataset.v = v;
+    arrowDefs();
+    ctrl = builders[v]();
+    step = -1;
+    ctrl.set(-1);
+    if (reduceMotion) ctrl.set(ctrl.n - 1);
+  };
+  const tick = () => {
+    let d = 500;
+    if (isOn('lstm') && !reduceMotion) {
+      step++;
+      if (step >= ctrl.n) step = -1;
+      else d = ctrl.delayAt(step);
+      ctrl.set(step);
+    }
+    timer = setTimeout(tick, d);
+  };
+  build(body.dataset.lstm);
+  timer = setTimeout(tick, 600);
+  return { set(v) { body.dataset.lstm = v; build(v); clearTimeout(timer); timer = setTimeout(tick, 400); } };
+})();
+
+/* =====================================================================
+   DL 2: scroll as training, shown as a Keras training log
+   ===================================================================== */
+(() => {
+  const EPOCHS = 40, W = 22;
+  const loss = p => 0.05 + 0.9 * Math.exp(-4.2 * p) + 0.018 * Math.sin(37 * p) * (1 - p);
+  const keras = document.getElementById('keras');
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+    if (p > 0.985) {
+      keras.innerHTML = `Epoch <b>${EPOCHS}/${EPOCHS}</b>\n<span class="k-done">${'━'.repeat(W)}</span> loss: <b>${loss(1).toFixed(4)}</b> - val_loss: <b>${(loss(1) + 0.02).toFixed(4)}</b>\n<span class="done">EarlyStopping: converged ✓ restoring best weights</span>`;
+      return;
+    }
+    const f = Math.round(p * W), e = Math.max(1, Math.round(p * EPOCHS));
+    const val = loss(p) + 0.012 + 0.008 * p;
+    keras.innerHTML = `Epoch <b>${e}/${EPOCHS}</b>\n<span class="k-done">${'━'.repeat(f)}</span><span class="k-rest">${'━'.repeat(W - f)}</span> loss: <b>${loss(p).toFixed(4)}</b> - val_loss: <b>${val.toFixed(4)}</b>`;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+/* =====================================================================
+   DL 3: attention arcs on the headline (hover a word)
+   ===================================================================== */
+const ATTN = (() => {
+  const lead = document.getElementById('lead');
+  const wrapWords = node => {
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 1) return wrapWords(ch);
+      if (ch.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      ch.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
+        const s = document.createElement('span');
+        s.className = 'tok'; s.textContent = part;
+        s.dataset.key = part.toLowerCase().replace(/[^a-z\-]/g, '');
+        frag.appendChild(s);
+      });
+      ch.replaceWith(frag);
+    });
+  };
+  wrapWords(lead);
+  const toks = [...lead.querySelectorAll('.tok')];
+  const svg = el('svg', { class: 'attn-svg' }, lead);
+  const W = {};
+  const add = (a, b, w) => { (W[a] = W[a] || {})[b] = w; (W[b] = W[b] || {})[a] = w; };
+  // word keys are lower-case letters only ("B.A." -> "ba", "M.Sc." -> "msc")
+  [['statistical','econometrics',.9],['statistical','statistics',.85],['statistics','econometrics',.9],
+   ['economics','econometrics',.7],['economics','statistical',.5],['ba','msc',.8],['istanbul','fau',.65],
+   ['thesis','chair',.75],['thesis','statistics',.55],['deep','learning',.95],['learning','model',.7],
+   ['foundation','statistical',.65],['foundation','deep',.45],['curiosity','why',.7],['curiosity','learner',.75],
+   ['why','works',.85],['model','works',.65],['understanding','why',.6],['learner','reader',.8],
+   ['reader','book',.9],['book','history',.75],['history','politics',.95],['travelling','new',.8],
+   ['travelling','somewhere',.6],['data','model',.5]].forEach(p => add(...p));
+
+  const clear = () => { svg.innerHTML = ''; toks.forEach(t => { t.style.background = ''; t.classList.remove('self'); }); };
+  toks.forEach((tok, i) => tok.addEventListener('mouseenter', () => {
+    if (!isOn('attn')) return;
+    clear();
+    tok.classList.add('self');
+    const L = lead.getBoundingClientRect(), a = tok.getBoundingClientRect();
+    const ax = a.left - L.left + a.width / 2, ay = a.top - L.top;
+    toks.forEach((o, j) => {
+      if (o === tok) return;
+      let w = (W[tok.dataset.key] || {})[o.dataset.key] || 0;
+      if (!w && Math.abs(i - j) === 1) w = 0.22;          // weak attention to neighbours
+      if (w < 0.2) return;
+      o.style.background = `color-mix(in srgb, var(--accent) ${Math.round(w * 38)}%, transparent)`;
+      const b = o.getBoundingClientRect();
+      const bx = b.left - L.left + b.width / 2, by = b.top - L.top;
+      const peak = Math.min(ay, by) - 10 - Math.min(40, Math.abs(bx - ax) * 0.12);
+      el('path', { d: `M${ax} ${ay + 2} Q${(ax + bx) / 2} ${peak} ${bx} ${by + 2}`, fill: 'none',
+                   stroke: 'var(--accent)', 'stroke-opacity': w, 'stroke-width': 0.8 + w * 1.8, 'stroke-linecap': 'round' }, svg);
+    });
+  }));
+  lead.addEventListener('mouseleave', clear);
+  return { clear };
+})();
+
+/* ---------- Style panel (template only) ---------- */
+(() => {
+  // [text/line tint, button fill, button text]
+  const accents = {
+    'CV indigo': ['#8b87f0', '#3730a3', '#ffffff'],
+    Teal: ['#2dd4bf', '#2dd4bf', '#05100e'],
+    Amber: ['#fbbf24', '#fbbf24', '#1a1204'],
+    Blue: ['#60a5fa', '#60a5fa', '#06101c'],
+    Lime: ['#a3e635', '#a3e635', '#0d1404'],
+  };
+  const fonts = {
+    'Inter + JetBrains Mono': ['"Inter", system-ui, sans-serif', '"JetBrains Mono", monospace'],
+    'Space Grotesk + IBM Plex Mono': ['"Space Grotesk", system-ui, sans-serif', '"IBM Plex Mono", monospace'],
+  };
+  const root = document.documentElement.style;
+  const sw = document.getElementById('swatches');
+  Object.entries(accents).forEach(([name, [hex, strong, on]], i) => {
+    const b = document.createElement('button');
+    b.style.background = strong; b.title = name; b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', i === 0);
+    b.onclick = () => {
+      root.setProperty('--accent', hex);
+      root.setProperty('--accent-strong', strong);
+      root.setProperty('--on-accent', on);
+      const [r, g, bl] = hex.match(/\w\w/g).map(h => parseInt(h, 16));
+      root.setProperty('--accent-soft', `rgba(${r},${g},${bl},0.10)`);
+      root.setProperty('--accent-glow', `rgba(${r},${g},${bl},0.5)`);
+      sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+    sw.appendChild(b);
+  });
+  const fw = document.getElementById('fonts');
+  Object.entries(fonts).forEach(([name, [sans, mono]], i) => {
+    const b = document.createElement('button');
+    b.textContent = name; b.style.fontFamily = sans; b.setAttribute('aria-pressed', i === 0);
+    b.onclick = () => {
+      root.setProperty('--sans', sans); root.setProperty('--mono', mono);
+      fw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+    fw.appendChild(b);
+  });
+
+  const effects = [
+    { key: 'lstm',  label: 'LSTM in the hero', api: LSTM, variants: [['pair', 'Stacked + gates'], ['stacked', 'Stacked only'], ['gates', 'Gates only']] },
+    { key: 'train', label: 'Keras training log', variants: [] },
+    { key: 'attn',  label: 'Attention arcs on hover', variants: [] },
+  ];
+  const rows = document.getElementById('fxrows');
+  effects.forEach(fx => {
+    const row = document.createElement('div'); row.className = 'fx-row';
+    const l = document.createElement('label');
+    const c = document.createElement('input'); c.type = 'checkbox'; c.checked = isOn(fx.key);
+    c.onchange = () => {
+      body.classList.toggle('dl-' + fx.key, c.checked);
+      row.classList.toggle('off', !c.checked);
+      if (fx.key === 'attn') ATTN.clear();
+    };
+    l.append(c, document.createTextNode(fx.label));
+    const seg = document.createElement('div'); seg.className = 'seg';
+    fx.variants.forEach(([v, name]) => {
+      const b = document.createElement('button');
+      b.textContent = name; b.setAttribute('aria-pressed', body.dataset[fx.key] === v);
+      b.onclick = () => {
+        fx.api.set(v);
+        seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      };
+      seg.appendChild(b);
+    });
+    row.append(l);
+    if (fx.variants.length) row.append(seg);
+    rows.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>
