@@ -173,6 +173,12 @@
   .featured.flip .featured-body { border-left: 0; }
   .featured.flip .featured-media { border-left: 1px solid var(--border); justify-content: center; }
   .featured.flip .featured-media img { max-width: 560px; }
+  /* Stacked card (ML Assistant RAG): the wide GIF (1280×682) runs full width on top,
+     the text sits below in two columns: intro on the left, details on the right. */
+  .featured.stacked { grid-template-columns: 1fr; }
+  .featured.stacked .featured-media { border-bottom: 1px solid var(--border); }
+  .featured.stacked .featured-body { border-left: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; padding: 24px 28px; }
+  .featured.stacked .featured-body p { margin-bottom: 0; }
   .featured .metric { margin-bottom: 14px; }
   .label { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
   .featured h3 { font-size: 26px; margin: 8px 0 12px; letter-spacing: -0.02em; }
@@ -215,10 +221,11 @@
   .edu .mono { color: var(--faint); font-size: 12px; margin-top: 8px; }
 
   /* Skills */
-  .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .cert { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--surface); display: flex; gap: 16px; align-items: flex-start; transition: border-color .2s; }
   .cert:hover { border-color: #2c3c4d; }
   .cert b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; margin: 2px 0 8px; }
+  .cert .issuer { display: block; font-size: 13.5px; color: var(--muted); margin: -2px 0 6px; }
   .cert .mono { display: block; font-family: var(--mono); font-size: 12px; color: var(--faint); }
   /* Logo tile on the left of certificate and education cards */
   .mark { flex: none; width: 56px; height: 56px; border-radius: 12px; background: transparent; display: grid; place-items: center; }
@@ -269,6 +276,8 @@
   /* Narrower screens: GIF on top at full width, text below */
   @media (max-width: 1100px) {
     .featured, .featured.flip { grid-template-columns: 1fr; }
+    .featured.stacked .featured-body { grid-template-columns: 1fr; border-top: 0; }
+    .featured.stacked .featured-body p { margin-bottom: 14px; }
     .featured-body { border-left: 0; border-top: 1px solid var(--border); }
     .featured.flip .featured-body { border-top: 0; }
     .featured.flip .featured-media { border-left: 0; border-top: 1px solid var(--border); }
@@ -417,6 +426,35 @@
     <div class="wrap">
       <div class="section-head reveal"><span class="num">01</span><h2>Projects</h2><span class="line"></span></div>
 
+      <article class="featured stacked reveal">
+        <div class="featured-media">
+          <img src="assets/ml-assistant-rag-demo.gif" width="1280" height="682"
+               alt="Asking the ML assistant a question and getting an answer with its sources">
+        </div>
+        <div class="featured-body">
+          <div>
+          <span class="label">Featured · RAG · LLM</span>
+          <h3>ML Assistant RAG</h3>
+          <div class="metric"><b>88.5%</b><small>of required ideas covered across 57 graded answers (judged by Claude Opus 5.5); search found the right page in the top 5 for 109 of 112 test questions.</small></div>
+          <p>A study assistant for machine learning books and papers that answers only from my own sources and cites the page after every sentence. My first retrieval-augmented generation project.</p>
+          </div>
+          <div>
+          <ul class="checks">
+            <li>Books cleaned from PDFs and arXiv papers from LaTeX, keeping page numbers</li>
+            <li>Passages of up to 512 tokens embedded with Qwen3-Embedding-4B on a local GPU</li>
+            <li>Dense, keyword, hybrid and reranked search compared; dense won</li>
+            <li>Local Qwen3.5 9B writes streamed answers with page citations</li>
+            <li>Retrieval tested with Hit@5 and MRR, answers graded by an LLM judge</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Qwen3</span><span>FastAPI</span><span>Streamlit</span><span>Hugging Face</span></div>
+          <div class="links">
+            <a href="https://huggingface.co/spaces/ygtcskn/ml-assistant-rag" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/ygtcskn/ml-assistant-rag" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+          </div>
+        </div>
+      </article>
+
       <article class="featured reveal">
         <div class="featured-media">
           <img src="assets/fantezi-dashboard.gif" width="960" height="813"
@@ -543,16 +581,20 @@
       <div class="section-head reveal"><span class="num">03</span><h2>Certificates</h2><span class="line"></span></div>
       <div class="certs">
         <div class="cert reveal">
+          <span class="mark"><img class="seal" src="assets/logos/deeplearning-ai.png" alt="DeepLearning.AI"></span>
+          <div><b>Retrieval Augmented Generation (RAG)</b><span class="issuer">DeepLearning.AI</span><span class="mono">Dec 2026</span></div>
+        </div>
+        <div class="cert reveal">
           <span class="mark"><img src="assets/logos/ibm.svg" alt="IBM"></span>
-          <div><b>Databases and SQL for Data Science with Python</b><span class="mono">Sep 2026</span></div>
+          <div><b>Databases and SQL for Data Science with Python</b><span class="issuer">IBM · Coursera</span><span class="mono">Sep 2026</span></div>
         </div>
         <div class="cert reveal">
           <span class="mark"><img src="assets/logos/aws.svg" alt="Amazon Web Services"></span>
-          <div><b>AWS Cloud Practitioner Essentials</b><span class="mono">Aug 2026</span></div>
+          <div><b>AWS Cloud Practitioner Essentials</b><span class="issuer">AWS · Coursera</span><span class="mono">Aug 2026</span></div>
         </div>
         <div class="cert reveal">
           <span class="mark"><img class="g" src="assets/logos/google-g.svg" alt="Google"></span>
-          <div><b>Google Data Analytics Professional Certificate</b><span class="mono">Aug 2022</span></div>
+          <div><b>Google Data Analytics Professional Certificate</b><span class="issuer">Google · Coursera</span><span class="mono">Aug 2022</span></div>
         </div>
       </div>
     </div>
@@ -567,7 +609,7 @@
         <div class="skill reveal"><h3><i>02</i>Machine learning &amp; forecasting</h3><div class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>TensorFlow</span><span>Keras</span><span>PyTorch</span><span>JAX</span><span>LSTM</span><span>CNN</span><span>Transformers</span><span>Optuna</span></div></div>
         <div class="skill reveal"><h3><i>03</i>Statistics &amp; causal inference</h3><div class="chips"><span>A/B testing</span><span>Econometrics</span><span>Time series</span><span>PSM</span><span>Diff-in-Diff</span><span>Regression kink</span><span>SHAP</span></div></div>
         <div class="skill reveal"><h3><i>04</i>Data &amp; cloud</h3><div class="chips"><span>ETL pipelines</span><span>REST APIs</span><span>AWS S3 / EC2</span><span>GPU computing</span><span>SQLite</span><span>Git</span></div></div>
-        <div class="skill reveal"><h3><i>05</i>LLM applications</h3><div class="chips"><span>Tool calling</span><span>OpenAI API</span><span>Claude API</span><span>RAG</span><span>Text-to-SQL</span></div></div>
+        <div class="skill reveal"><h3><i>05</i>LLM applications</h3><div class="chips"><span>Tool calling</span><span>OpenAI API</span><span>Claude API</span><span>RAG</span><span>Embeddings</span><span>Vector databases</span><span>Weaviate</span><span>Semantic &amp; hybrid search</span><span>BM25</span><span>Chunking</span><span>Reranking</span><span>Query rewriting</span><span>RAG evaluation</span><span>Text-to-SQL</span></div></div>
       </div>
       <div class="langs reveal">
         <span><b>English</b> C2</span>·<span><b>German</b> B2</span>·<span><b>Turkish</b> Native</span>
